@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Siege: Neon Defense, tower defense and base raids for iPhone</title>
+<meta name="description" content="Build glowing towers, hold the lane, then design your own base and raid other players. A neon tower defense game for iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loopyduck.github.io/vectorsiege/get/">
+<meta property="og:title" content="Vector Siege: Neon Defense">
+<meta property="og:description" content="Build glowing towers, hold the lane, then raid other players' bases. Can you beat my score?">
+<meta property="og:image" content="https://loopyduck.github.io/vectorsiege/get/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6843701710">
+<link rel="icon" href="vectorsiege.png">
+<link rel="apple-touch-icon" href="vectorsiege.png">
+<script>
+// The one link on everything a Vector Siege player shares: an iPhone or iPad goes to the App Store, an Android
+// phone to Google Play. Anything else (a computer, an unrecognised phone) stays here and picks from the buttons.
+// While a store's address below is empty, nobody is sent there, and the page says the game is coming soon to it.
+// No country in the address, so each visitor lands in their own country's store.
+var APP_STORE = "https://apps.apple.com/app/vector-siege-neon-defense/id6843701710";
+var GOOGLE_PLAY = "";
+(function () {
+  var ua = navigator.userAgent || "";
+  var iPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;  // iPads report a Mac
+  if (APP_STORE && (/iPhone|iPad|iPod/.test(ua) || iPadOS)) location.replace(APP_STORE);
+  else if (GOOGLE_PLAY && /Android/.test(ua)) location.replace(GOOGLE_PLAY);
+})();
+</script>
+<style>
+:root { --bg: #05060c; --grid: #161a30; --panel: rgba(8, 10, 20, 0.86); --ink: #eef0fa; --muted: #a9b0c8;
+        --cyan: #8ff6ff; --magenta: #ff9cf0; --on-cyan: #04161a; --rule: rgba(143, 246, 255, 0.45); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+body { background-color: var(--bg); color: var(--ink);
+       background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+       background-size: 40px 40px;
+       font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 27rem; margin: 0 auto; padding: 56px 16px 64px; text-align: center; }
+.card { background: var(--panel); border: 2px solid var(--rule); border-radius: 22px; padding: 32px 22px 26px;
+        box-shadow: 0 0 28px rgba(143, 246, 255, 0.18), inset 0 0 22px rgba(143, 246, 255, 0.06); }
+img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 0 26px rgba(143, 246, 255, 0.35); }
+h1 { font: 900 2.4rem/1.05 "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif; letter-spacing: 0.02em;
+     margin: 18px 0 6px; text-transform: uppercase; }
+h1 .a { color: var(--cyan); text-shadow: 0 0 14px rgba(143, 246, 255, 0.8); }
+h1 .b { color: var(--magenta); text-shadow: 0 0 14px rgba(255, 156, 240, 0.8); }
+.tagline { font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.8rem; color: var(--muted);
+           margin: 0 0 16px; }
+p { color: var(--muted); margin: 0 0 24px; }
+.stores { display: flex; flex-direction: column; gap: 12px; }
+.store { display: block; padding: 14px 16px; border-radius: 14px; background: var(--cyan); color: var(--on-cyan);
+         font-weight: 800; text-decoration: none; box-shadow: 0 0 18px rgba(143, 246, 255, 0.45); }
+.soon { display: block; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--rule); color: var(--cyan);
+        font-weight: 600; }
+.small { font-size: 0.85rem; margin: 14px 0 0; }
+.small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<img src="vectorsiege.png" alt="">
+<h1><span class="a">Vector</span> <span class="b">Siege</span></h1>
+<div class="tagline" id="tagline">Neon tower defense</div>
+<p id="about">Build glowing towers and hold the lane across twenty sectors and an endless mode. Then design your own base, raid other players, and take revenge on anyone who breaks through.</p>
+<div class="stores">
+<a class="store" id="ios" href="#" hidden>Download on the App Store</a>
+<span class="soon" id="ios-soon">Coming soon to the App Store</span>
+<a class="store" id="android" href="#" hidden>Get it on Google Play</a>
+<span class="soon" id="android-soon">Coming soon to Google Play</span>
+</div>
+<p class="small" id="devices">For iPhone.</p>
+<p class="small"><a href="../ios/support.html">Support</a> · <a href="../ios/privacy-policy.html">Privacy</a></p>
+</div>
+</main>
+<script>
+// In the visitor's own language, when it's one the game speaks.
+var words = {
+  vi: ["Thủ thành neon", "Xây tháp phát sáng, giữ vững đường đi qua hai mươi khu vực và chế độ vô tận. Rồi tự thiết kế căn cứ, đột kích người chơi khác và trả thù kẻ đã phá căn cứ của bạn.",
+       "Tải trên App Store", "Sắp có trên App Store", "Tải trên Google Play", "Sắp có trên Google Play", "Dành cho iPhone."],
+  zh: ["霓虹塔防", "建造发光炮塔，在二十个关卡区域和无尽模式中守住通道。再设计你自己的基地，突袭其他玩家，向攻破你基地的人复仇。",
+       "在 App Store 下载", "即将登陆 App Store", "在 Google Play 下载", "即将登陆 Google Play", "适用于 iPhone。"],
+  fr: ["Tower defense néon", "Construisez des tours lumineuses et tenez la route sur vingt secteurs et un mode infini. Puis concevez votre base, attaquez d'autres joueurs et vengez-vous de ceux qui ont percé vos défenses.",
+       "Télécharger dans l'App Store", "Bientôt sur l'App Store", "Disponible sur Google Play", "Bientôt sur Google Play", "Pour iPhone."],
+  es: ["Tower defense de neón", "Construye torres luminosas y defiende el camino en veinte sectores y un modo infinito. Luego diseña tu base, asalta a otros jugadores y véngate de quien rompa tus defensas.",
+       "Descargar en el App Store", "Muy pronto en el App Store", "Disponible en Google Play", "Muy pronto en Google Play", "Para iPhone."]
+};
+var lang = (navigator.language || "en").toLowerCase().slice(0, 2);
+var w = words[lang];
+if (w) {
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+  ["tagline", "about", "ios", "ios-soon", "android", "android-soon", "devices"].forEach(function (id, i) {
+    document.getElementById(id).textContent = w[i];
+  });
+}
+// Each store's button replaces its "coming soon" once its address is set above.
+[["ios", APP_STORE], ["android", GOOGLE_PLAY]].forEach(function (store) {
+  if (!store[1]) return;
+  var button = document.getElementById(store[0]);
+  button.href = store[1];
+  button.hidden = false;
+  document.getElementById(store[0] + "-soon").hidden = true;
+});
+</script>
+</body>
+</html>
